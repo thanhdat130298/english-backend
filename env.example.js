@@ -1,0 +1,1 @@
+MONGO_URI=mongodb+srv://english:english@cluster0.hyohx2p.mongodb.net/english?retryWrites=true&w=majority&appName=Cluster0
