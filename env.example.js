@@ -1,1 +1,3 @@
-MONGO_URI=mongodb+srv://english:english@cluster0.hyohx2p.mongodb.net/english?retryWrites=true&w=majority&appName=Cluster0
+MONGO_URI=MONGO_URI
+JWT_SECRET=JWT_SECRET
+DEEPL_API_KEY=DEEPL_API_KEY

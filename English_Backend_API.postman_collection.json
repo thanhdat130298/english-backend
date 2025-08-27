@@ -1,0 +1,531 @@
+{
+  "info": {
+    "name": "English Backend API",
+    "description": "Complete API collection for English learning backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "🔐 Authentication",
+      "item": [
+        {
+          "name": "Sign Up",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"name\": \"Test User\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/signup",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "signup"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Auto-set token after successful login",
+                  "if (pm.response.code === 200) {",
+                  "    const responseJson = pm.response.json();",
+                  "    if (responseJson.token) {",
+                  "        pm.collectionVariables.set(\"token\", responseJson.token);",
+                  "        console.log(\"✅ Token automatically set: \" + responseJson.token.substring(0, 20) + \"...\");",
+                  "    }",
+                  "} else {",
+                  "    console.log(\"❌ Login failed: \" + pm.response.status);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "👤 User",
+      "item": [
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user/me",
+              "host": ["{{base_url}}"],
+              "path": ["user", "me"]
+            }
+          }
+        },
+        {
+          "name": "Update Current User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"avatarUrl\": \"https://example.com/avatar.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/user/me",
+              "host": ["{{base_url}}"],
+              "path": ["user", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📚 Vocabulary",
+      "item": [
+        {
+          "name": "Create Vocabulary",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"word\": \"hello\",\n  \"translation\": \"xin chào\",\n  \"notes\": \"formal greeting\",\n  \"topic\": \"travel\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vocab",
+              "host": ["{{base_url}}"],
+              "path": ["vocab"]
+            }
+          }
+        },
+        {
+          "name": "Get Vocabulary List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vocab",
+              "host": ["{{base_url}}"],
+              "path": ["vocab"]
+            }
+          }
+        },
+        {
+          "name": "Get Vocabulary with Pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vocab?page=1&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["vocab"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Vocabulary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vocab?search=hello",
+              "host": ["{{base_url}}"],
+              "path": ["vocab"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "hello"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter by Topic",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vocab?topic=travel",
+              "host": ["{{base_url}}"],
+              "path": ["vocab"],
+              "query": [
+                {
+                  "key": "topic",
+                  "value": "travel"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter by Favorite",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vocab?favorite=true",
+              "host": ["{{base_url}}"],
+              "path": ["vocab"],
+              "query": [
+                {
+                  "key": "favorite",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Sort Vocabulary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vocab?sortBy=word&sortOrder=asc",
+              "host": ["{{base_url}}"],
+              "path": ["vocab"],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "word"
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "asc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Vocabulary",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"word\": \"hello\",\n  \"translation\": \"xin chào (updated)\",\n  \"notes\": \"informal greeting\",\n  \"topic\": \"business\",\n  \"favorite\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vocab/VOCAB_ID_HERE",
+              "host": ["{{base_url}}"],
+              "path": ["vocab", "VOCAB_ID_HERE"]
+            }
+          }
+        },
+        {
+          "name": "Delete Vocabulary",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vocab/VOCAB_ID_HERE",
+              "host": ["{{base_url}}"],
+              "path": ["vocab", "VOCAB_ID_HERE"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "💡 Suggestions",
+      "item": [
+        {
+          "name": "Get All Suggestions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/suggestions",
+              "host": ["{{base_url}}"],
+              "path": ["suggestions"]
+            }
+          }
+        },
+        {
+          "name": "Get Suggestions by Topic",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/suggestions?topic=travel",
+              "host": ["{{base_url}}"],
+              "path": ["suggestions"],
+              "query": [
+                {
+                  "key": "topic",
+                  "value": "travel"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Suggestion to Vocabulary",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"word\": \"airport\",\n  \"topic\": \"travel\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/suggestions/add",
+              "host": ["{{base_url}}"],
+              "path": ["suggestions", "add"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📖 Review",
+      "item": [
+        {
+          "name": "Get Flashcards",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/review/flashcards",
+              "host": ["{{base_url}}"],
+              "path": ["review", "flashcards"]
+            }
+          }
+        },
+        {
+          "name": "Get Flashcards with Limit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/review/flashcards?limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["review", "flashcards"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Flashcards by Topic",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/review/flashcards?topic=travel",
+              "host": ["{{base_url}}"],
+              "path": ["review", "flashcards"],
+              "query": [
+                {
+                  "key": "topic",
+                  "value": "travel"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Review Progress (Correct)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vocabId\": \"VOCAB_ID_HERE\",\n  \"correct\": true,\n  \"incorrect\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/review/progress",
+              "host": ["{{base_url}}"],
+              "path": ["review", "progress"]
+            }
+          }
+        },
+        {
+          "name": "Update Review Progress (Incorrect)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vocabId\": \"VOCAB_ID_HERE\",\n  \"correct\": false,\n  \"incorrect\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/review/progress",
+              "host": ["{{base_url}}"],
+              "path": ["review", "progress"]
+            }
+          }
+        },
+        {
+          "name": "Get Review Progress",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/review/progress",
+              "host": ["{{base_url}}"],
+              "path": ["review", "progress"]
+            }
+          }
+        },
+        {
+          "name": "Get Review Progress for Specific Vocabulary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/review/progress?vocabId=VOCAB_ID_HERE",
+              "host": ["{{base_url}}"],
+              "path": ["review", "progress"],
+              "query": [
+                {
+                  "key": "vocabId",
+                  "value": "VOCAB_ID_HERE"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔄 Translation",
+      "item": [
+        {
+          "name": "Translate Text",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Hello world\",\n  \"targetLang\": \"vi\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/translate",
+              "host": ["{{base_url}}"],
+              "path": ["translate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔧 Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
